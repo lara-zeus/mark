@@ -1,9 +1,11 @@
 <?php
 
+use Illuminate\Support\Facades\Blade;
 use LaraZeus\Mark\Models\MarkLike;
 use LaraZeus\Mark\Models\MarkRate;
 use LaraZeus\Mark\Tests\Fixtures\MarkFormComponent;
 use LaraZeus\Mark\Tests\Fixtures\MarkRelationshipFormComponent;
+use LaraZeus\Mark\Tests\Fixtures\MarkStateFormComponent;
 use LaraZeus\Mark\Tests\Models\Markable;
 use LaraZeus\Mark\Tests\Models\Marker;
 use Livewire\Livewire;
@@ -62,4 +64,31 @@ it('loads, saves, and deletes mark relationships', function () {
 
     expect(MarkLike::query()->where('marker_id', $marker->getKey())->exists())->toBeFalse()
         ->and(MarkRate::query()->where('marker_id', $marker->getKey())->exists())->toBeTrue();
+});
+
+it('compiles the mark blade view without uncompiled icon-button tags', function () {
+    $compiled = Blade::compileString(
+        file_get_contents(__DIR__ . '/../../../resources/views/forms/components/mark.blade.php') ?: ''
+    );
+
+    expect($compiled)
+        ->not->toContain('<x-filament::icon-button')
+        ->toContain('filament::components.icon-button');
+});
+
+it('renders enabled mark icon buttons with x-on:click handlers', function () {
+    Livewire::test(MarkStateFormComponent::class, ['disabled' => false])
+        ->assertOk()
+        ->assertDontSeeHtml('<x-filament::icon-button')
+        ->assertSeeHtml('<button')
+        ->assertSeeHtml('x-on:click="state = String(state) === &#039;1&#039; ? null : &#039;1&#039;"');
+});
+
+it('renders disabled mark icon buttons without x-on:click handlers', function () {
+    Livewire::test(MarkStateFormComponent::class, ['disabled' => true])
+        ->assertOk()
+        ->assertDontSeeHtml('<x-filament::icon-button')
+        ->assertSeeHtml('<button')
+        ->assertSeeHtml('disabled')
+        ->assertDontSeeHtml('x-on:click');
 });

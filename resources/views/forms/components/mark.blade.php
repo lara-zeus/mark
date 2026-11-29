@@ -28,6 +28,7 @@
         @foreach($icons as $key => $icon)
             @php
                 $values = json_encode($showSelectedValues($key), JSON_THROW_ON_ERROR);
+                $clickAction = $isDisabled ? null : "state = String(state) === '{$key}' ? null : '{$key}'";
             @endphp
             <div>
                 <input
@@ -41,9 +42,7 @@
                 <x-filament::icon-button
                     :color="$getColor($key) ?? 'primary'"
                     :disabled="$isDisabled"
-                    @if (! $isDisabled)
-                        x-on:click="state = String(state) === '{{ $key }}' ? null : '{{ $key }}'"
-                    @endif
+                    :x-on:click="$clickAction"
                     x-show="state !== null && state !== undefined && {{ $values }}.includes(String(state))"
                     icon="{{ $selectedIcons[$key] }}"
                     size="xl"
@@ -52,9 +51,7 @@
                 <x-filament::icon-button
                     :color="$getColor($key) ?? 'primary'"
                     :disabled="$isDisabled"
-                    @if (! $isDisabled)
-                        x-on:click="state = String(state) === '{{ $key }}' ? null : '{{ $key }}'"
-                    @endif
+                    :x-on:click="$clickAction"
                     x-show="state === null || state === undefined || !{{ $values }}.includes(String(state))"
                     icon="{{ $icon }}"
                     size="xl"
