@@ -2,6 +2,19 @@
 
 All notable changes to `mark` will be documented in this file.
 
+## 3.1.2 - 2026-11-29
+
+### What's Changed
+
+* chore(deps): bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/lara-zeus/mark/pull/62
+* chore(deps): bump ramsey/composer-install from 3.2.1 to 4.0.0 by @dependabot[bot] in https://github.com/lara-zeus/mark/pull/66
+* chore(deps): bump stefanzweifel/git-auto-commit-action from 6.0.1 to 7.2.1 by @dependabot[bot] in https://github.com/lara-zeus/mark/pull/65
+* chore(deps): bump dependabot/fetch-metadata from 2.4.0 to 3.1.0 by @dependabot[bot] in https://github.com/lara-zeus/mark/pull/64
+* chore(deps): bump actions/checkout from 4.4.0 to 7.0.1 by @dependabot[bot] in https://github.com/lara-zeus/mark/pull/63
+* fix: remove Blade directives from inside icon-button component tags by @atmonshi in https://github.com/lara-zeus/mark/pull/67
+
+**Full Changelog**: https://github.com/lara-zeus/mark/compare/3.1.1...3.1.2
+
 ## 3.1.1 - 2026-11-26
 
 ### What's Changed
