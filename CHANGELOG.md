@@ -2,6 +2,14 @@
 
 All notable changes to `mark` will be documented in this file.
 
+## 3.1.3 - 2026-12-09
+
+### What's Changed
+
+* chore: configure dependabot for composer by @atmonshi in https://github.com/lara-zeus/mark/pull/68
+
+**Full Changelog**: https://github.com/lara-zeus/mark/compare/3.1.2...3.1.3
+
 ## 3.1.2 - 2026-11-29
 
 ### What's Changed
