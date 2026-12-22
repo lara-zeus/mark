@@ -51,7 +51,7 @@
 
 ## Overview
 
-**Lara Zeus Mark** is built on the [TALL stack](https://tallstack.dev/) and [Filament](https://filamentphp.com). It provides a ready-to-use marking system for Laravel applications—including bookmarks, likes, ratings, and custom marks—with built-in Filament form components.
+**Lara Zeus Mark** is built on the [TALL stack](https://tallstack.dev/) and [Filament](https://filamentphp.com). It provides a ready-to-use marking system for Laravel applications—including bookmarks, likes, ratings, and custom marks—with built-in Filament form fields, actions, table columns & filters, infolist entries, and standalone Blade/Livewire components.
 
 ---
 
@@ -70,9 +70,14 @@
 - **Eloquent Integration** — Simple traits (`HasLikes`, `Likeable`, `HasRatings`, `Rateable`, `HasBookmarks`, `Bookmarkable`) for markers and markables.
 - **Metadata & Value Support** — Attach custom metadata and values to any mark.
 
-### Filament Integration
+### Filament & Blade Integration
 - **Built-in Form Component** — Ready-to-use `Mark` form field with chainable Filament methods.
-- **Customizable Icons & Colors** — Customize icons and colors per state (`icons()`, `selectedIcons()`).
+- **One-Click Actions** — `MarkAction` and `MarkActionGroup` for Forms, Tables, Infolists, and standalone Livewire components.
+- **Table Columns & Filter** — Interactive `MarkColumn`, `MarkCountColumn` (with automatic `counts()` and icon/color), and `MarkFilter`.
+- **Infolist Entry** — `MarkEntry` for displaying marks, with optional `->interactive()` toggling.
+- **Blade & Livewire Component** — `<x-zeus-mark>` / `<livewire:zeus-mark>` usable anywhere in Blade views.
+- **Reusable Custom Types** — Register custom mark types once via `Mark::registerType()` and reuse them with `->type()` everywhere.
+- **Customizable Icons & Colors** — Customize icons and colors per state (`icons()`, `selectedIcons()`, `colors()`).
 
 ---
 
@@ -92,6 +97,7 @@
 
 | Mark Version | Filament Version |
 | :--- | :--- |
+| `v4.x` | `v5.x` |
 | `v3.x` | `v5.x` |
 | `v2.x` | `v4.x` |
 | `v1.x` | `v3.x` |

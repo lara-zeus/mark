@@ -40,7 +40,7 @@
                     class="hidden"
                 >
                 <x-filament::icon-button
-                    :color="$getColor($key) ?? 'primary'"
+                    :color="$field->getMarkColor($key) ?? 'primary'"
                     :disabled="$isDisabled"
                     :x-on:click="$clickAction"
                     x-show="state !== null && state !== undefined && {{ $values }}.includes(String(state))"
@@ -49,7 +49,7 @@
                     :class="__('filament-panels::layout.direction') === 'rtl' ? '-scale-x-100' : ''"
                 />
                 <x-filament::icon-button
-                    :color="$getColor($key) ?? 'primary'"
+                    :color="$field->getMarkColor($key) ?? 'primary'"
                     :disabled="$isDisabled"
                     :x-on:click="$clickAction"
                     x-show="state === null || state === undefined || !{{ $values }}.includes(String(state))"
