@@ -2,6 +2,7 @@
 
 namespace LaraZeus\Mark;
 
+use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphPivot;
 use RuntimeException;
@@ -16,6 +17,35 @@ class Mark
     protected static string $bookmarkMorphPivotModel;
 
     protected static string $ratingMorphPivotModel;
+
+    /**
+     * @var array<string, Closure>
+     */
+    protected static array $types = [];
+
+    public function registerType(string $name, Closure $callback): static
+    {
+        static::$types[$name] = $callback;
+
+        return $this;
+    }
+
+    public function getType(string $name): ?Closure
+    {
+        return static::$types[$name] ?? null;
+    }
+
+    public function hasType(string $name): bool
+    {
+        return array_key_exists($name, static::$types);
+    }
+
+    public function clearTypes(): static
+    {
+        static::$types = [];
+
+        return $this;
+    }
 
     public function markerModel(string $marker): static
     {

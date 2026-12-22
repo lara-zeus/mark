@@ -1,6 +1,6 @@
 <?php
 
-namespace LaraZeus\Mark\Forms\Concerns;
+namespace LaraZeus\Mark\Concerns;
 
 use Closure;
 use Illuminate\Contracts\Support\Arrayable;
@@ -10,7 +10,7 @@ trait HasColors
     /**
      * @var array<string>|Arrayable<array-key, string>|Closure|null
      */
-    protected array | Arrayable | Closure | null $colors = null;
+    protected array | Arrayable | Closure | null $markColors = null;
 
     /**
      * @param  array<string>|Arrayable<array-key, string>|Closure|null  $colors
@@ -18,7 +18,7 @@ trait HasColors
      */
     public function colors(array | Arrayable | Closure | null $colors): static
     {
-        $this->colors = $colors;
+        $this->markColors = $colors;
 
         return $this;
     }
@@ -26,17 +26,17 @@ trait HasColors
     /**
      * @return string|array<string>|null
      */
-    public function getColor(mixed $value): string | array | null
+    public function getMarkColor(mixed $value): string | array | null
     {
-        return $this->getColors()[$value] ?? null;
+        return $this->getMarkColors()[$value] ?? null;
     }
 
     /**
      * @return array<string>
      */
-    public function getColors(): array
+    public function getMarkColors(): array
     {
-        $colors = $this->evaluate($this->colors);
+        $colors = $this->evaluate($this->markColors);
 
         if ($colors instanceof Arrayable) {
             $colors = $colors->toArray();

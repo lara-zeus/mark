@@ -1,0 +1,11 @@
+<livewire:zeus-mark
+    :record="$record"
+    :type="$type"
+    :relationship="$relationship"
+    :icons="$icons"
+    :selected-icons="$selectedIcons"
+    :colors="$colors"
+    :sequential="$sequential"
+    :metadata="$metadata"
+    :disabled="$disabled"
+/>

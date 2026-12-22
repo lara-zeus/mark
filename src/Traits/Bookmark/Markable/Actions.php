@@ -32,7 +32,7 @@ trait Actions
             ?->delete();
     }
 
-    public function bookmarkBy(Model $marker, $metadata = null): array
+    public function bookmarkBy(Model $marker, $metadata = null)
     {
         return $this->markBookmark($marker, true, $metadata);
     }

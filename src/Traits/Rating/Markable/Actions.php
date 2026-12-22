@@ -32,7 +32,7 @@ trait Actions
             ?->delete();
     }
 
-    public function rateBy(Model $marker, int $value, $metadata = null): array
+    public function rateBy(Model $marker, int $value, $metadata = null)
     {
         return $this->markRating($marker, $value, $metadata);
     }

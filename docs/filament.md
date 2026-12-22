@@ -5,11 +5,12 @@ Ready-to-use Marking feature for Laravel, with built-in components for Filament
 ## Features
 
 - 🔥 Ready-to-use Database and Application structure.
-- 🔥 Ready-to-use Filament form component.
+- 🔥 Ready-to-use Filament form component, actions (`MarkAction` / `MarkActionGroup`), table columns & filter (`MarkColumn` / `MarkCountColumn` / `MarkFilter`), and infolist entry (`MarkEntry`).
+- 🔥 Standalone Blade & Livewire component (`<x-zeus-mark>`).
 - 🔥 Fully customizable icons per state.
 - 🔥 Fully customizable colors per state.
 - 🔥 Built-in Mark Types: Bookmark, like and rating
-- 🔥 Custom Marks Support
+- 🔥 Reusable Custom Mark Types (`Mark::registerType()`)
 - 🔥 Simple API for Managing Marks
 - 🔥 Eloquent Integration
 - 🔥 Metadata and Value Support

@@ -32,12 +32,12 @@ trait Actions
             ?->delete();
     }
 
-    public function likeBy(Model $marker, $metadata = null): array
+    public function likeBy(Model $marker, $metadata = null)
     {
         return $this->markLike($marker, true, $metadata);
     }
 
-    public function dislikeBy(Model $marker, $metadata = null): array
+    public function dislikeBy(Model $marker, $metadata = null)
     {
         return $this->markLike($marker, false, $metadata);
     }

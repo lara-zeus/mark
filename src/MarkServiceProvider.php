@@ -2,10 +2,14 @@
 
 namespace LaraZeus\Mark;
 
+use Illuminate\Support\Facades\Blade;
 use LaraZeus\Mark\Facades\Mark;
+use LaraZeus\Mark\Livewire\MarkComponent;
 use LaraZeus\Mark\Models\MarkBookmark;
 use LaraZeus\Mark\Models\MarkLike;
 use LaraZeus\Mark\Models\MarkRate;
+use LaraZeus\Mark\View\Components\Mark as MarkViewComponent;
+use Livewire\Livewire;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -25,5 +29,8 @@ class MarkServiceProvider extends PackageServiceProvider
         Mark::likeMorphPivotModel(MarkLike::class)
             ->bookmarkMorphPivotModel(MarkBookmark::class)
             ->ratingMorphPivotModel(MarkRate::class);
+
+        Livewire::component('zeus-mark', MarkComponent::class);
+        Blade::component('zeus-mark', MarkViewComponent::class);
     }
 }
